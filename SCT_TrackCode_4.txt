@@ -1,0 +1,40 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+
+url = "https://raw.githubusercontent.com/mwaskom/seaborn-data/master/taxis.csv"
+df = pd.read_csv(url)
+
+print("Dataset Preview:")
+print(df.head())
+
+df['pickup'] = pd.to_datetime(df['pickup'])
+
+df['hour'] = df['pickup'].dt.hour
+
+df.dropna(inplace=True)
+
+plt.figure()
+df['pickup_borough'].value_counts().plot(kind='bar')
+plt.title("Trips by Location (Hotspots)")
+plt.xlabel("Location")
+plt.ylabel("Number of Trips")
+plt.show()
+
+plt.figure()
+df['hour'].value_counts().sort_index().plot(kind='bar')
+plt.title("Trips by Hour")
+plt.xlabel("Hour of Day")
+plt.ylabel("Number of Trips")
+plt.show()
+
+plt.figure()
+df['distance'].plot(kind='hist', bins=20)
+plt.title("Trip Distance Distribution")
+plt.xlabel("Distance")
+plt.ylabel("Frequency")
+plt.show()
+
+print("\nInsights:")
+print("- Most trips occur in specific locations (hotspots).")
+print("- Peak hours show higher trip frequency.")
+print("- Distance distribution shows majority of trips are short.")
